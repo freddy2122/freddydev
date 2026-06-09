@@ -1,6 +1,6 @@
 export const profile = {
   brand: "FreddyDev",
-  firstName: "Deo-Gratias",
+  firstName: "Deo-Gratias Freddy Schedrak",
   lastName: "AKOUTA",
   fullName: "AKOUTA Deo-Gratias Schedrack Freddy",
   photo: "/profile.jpg",
@@ -149,7 +149,24 @@ export const projects: Project[] = [
       "Gestion des paliers de commission (Bronze, Argent, Or, Platine)",
     ],
   },
+  {
+    title: "Pesa",
+    url: "https://pesa-site.vercel.app/",
+    image: "/projects/pesa.png",
+    imageType: "logo",
+    description:
+      "Site vitrine de l'application Pesa : gestion intelligente des dépenses et éducation financière par l'IA. Suivi des revenus et dépenses, coaching premium, rappels, budgets et téléchargement APK Android.",
+    tags: ["Mobile", "Fintech", "IA", "Landing page"],
+    contributions: [
+      "Développement du site vitrine de l'application mobile Pesa",
+      "Création des sections fonctionnalités, avantages et FAQ",
+      "Mise en place de la page de téléchargement APK Android",
+      "Design responsive et présentation des offres gratuite et Premium",
+    ],
+  },
 ];
+
+export const PROJECTS_PER_PAGE = 6;
 
 export const experiences = [
   {

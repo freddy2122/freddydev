@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
-import { projects, type Project } from "@/data/portfolio";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { projects, PROJECTS_PER_PAGE, type Project } from "@/data/portfolio";
 import ProjectModal from "@/components/ProjectModal";
 import VectorDecor from "@/components/VectorDecor";
 
@@ -44,6 +44,17 @@ function ProjectImage({
 
 export default function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
+  const [page, setPage] = useState(0);
+
+  const totalPages = Math.ceil(projects.length / PROJECTS_PER_PAGE);
+  const start = page * PROJECTS_PER_PAGE;
+  const visibleProjects = projects.slice(start, start + PROJECTS_PER_PAGE);
+
+  const goToPage = (nextPage: number) => {
+    setSelected(null);
+    setPage(nextPage);
+    document.getElementById("projets")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <section id="projets" className="relative px-6 py-24">
@@ -57,7 +68,7 @@ export default function Projects() {
         </p>
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
+          {visibleProjects.map((project) => (
             <article
               key={project.url}
               onClick={() => setSelected(project)}
@@ -108,6 +119,45 @@ export default function Projects() {
             </article>
           ))}
         </div>
+
+        {totalPages > 1 && (
+          <div className="mt-10 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => goToPage(page - 1)}
+              disabled={page === 0}
+              aria-label="Page précédente"
+              className="btn-outline inline-flex h-10 w-10 items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft size={20} />
+            </button>
+
+            <div className="flex items-center gap-2">
+              {Array.from({ length: totalPages }, (_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => goToPage(i)}
+                  aria-label={`Page ${i + 1}`}
+                  aria-current={page === i ? "page" : undefined}
+                  className={`h-2.5 rounded-full transition-all ${
+                    page === i ? "w-8 bg-night" : "w-2.5 bg-border hover:bg-muted"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => goToPage(page + 1)}
+              disabled={page === totalPages - 1}
+              aria-label="Page suivante"
+              className="btn-outline inline-flex h-10 w-10 items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        )}
       </div>
 
       <ProjectModal project={selected} onClose={() => setSelected(null)} />
